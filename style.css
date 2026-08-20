@@ -1,0 +1,586 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            -45deg,
+            #0f0c29,
+            #302b63,
+            #24243e,
+            #0f2027
+        );
+
+    background-size: 400% 400%;
+
+    animation: gradientBG 12s ease infinite;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+@keyframes gradientBG {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body::before,
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.5;
+
+    z-index: -1;
+}
+
+body::before {
+
+    background: #7c3aed;
+
+    top: -100px;
+    left: -100px;
+
+    animation: glow1 8s infinite alternate;
+}
+
+body::after {
+
+    background: #06b6d4;
+
+    bottom: -100px;
+    right: -100px;
+
+    animation: glow2 8s infinite alternate;
+}
+
+@keyframes glow1 {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(150px, 150px);
+    }
+}
+
+@keyframes glow2 {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-150px, -120px);
+    }
+}
+
+
+/* =========================
+   GAME CONTAINER
+========================= */
+
+.game-container {
+
+    width: 420px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.10);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.5),
+        inset 0 0 30px rgba(255,255,255,0.05);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+
+    color: white;
+
+    font-size: 42px;
+
+    margin-bottom: 15px;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 30px #8b5cf6;
+
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+
+    from {
+        text-shadow:
+            0 0 10px white,
+            0 0 20px #8b5cf6;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px white,
+            0 0 40px #06b6d4;
+    }
+}
+
+
+/* =========================
+   PLAYERS
+========================= */
+
+.players {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.player-x {
+
+    color: #38bdf8;
+
+    text-shadow:
+        0 0 10px #38bdf8;
+}
+
+.player-o {
+
+    color: #fb7185;
+
+    text-shadow:
+        0 0 10px #fb7185;
+}
+
+.vs {
+
+    color: white;
+
+    opacity: 0.7;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+#status {
+
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    margin-bottom: 25px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   BOARD CONTAINER
+========================= */
+
+.board-container {
+
+    position: relative;
+
+    width: 300px;
+
+    height: 300px;
+
+    margin: auto;
+
+}
+
+
+/* =========================
+   BOARD
+========================= */
+
+.board {
+
+    width: 300px;
+    height: 300px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    grid-template-rows:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+
+/* =========================
+   CELLS
+========================= */
+
+.cell {
+
+    width: 93px;
+    height: 93px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+
+    font-size: 48px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.cell:hover {
+
+    transform: scale(1.06);
+
+    background:
+        rgba(255,255,255,0.18);
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,0.2);
+}
+
+
+/* =========================
+   PLAYER X
+========================= */
+
+.cell.x {
+
+    color: #38bdf8;
+
+    text-shadow:
+
+        0 0 8px #38bdf8,
+
+        0 0 20px #0ea5e9,
+
+        0 0 40px #0284c7;
+
+    animation: markAppear 0.3s ease;
+}
+
+
+/* =========================
+   PLAYER O
+========================= */
+
+.cell.o {
+
+    color: #fb7185;
+
+    text-shadow:
+
+        0 0 8px #fb7185,
+
+        0 0 20px #f43f5e,
+
+        0 0 40px #e11d48;
+
+    animation: markAppear 0.3s ease;
+}
+
+
+@keyframes markAppear {
+
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   WINNING CELLS
+========================= */
+
+.cell.winner-x {
+
+    background:
+        rgba(56,189,248,0.25);
+
+    border-color: #38bdf8;
+
+    box-shadow:
+
+        0 0 15px #38bdf8,
+
+        0 0 35px #0ea5e9,
+
+        inset 0 0 20px
+        rgba(56,189,248,0.3);
+}
+
+.cell.winner-o {
+
+    background:
+        rgba(251,113,133,0.25);
+
+    border-color: #fb7185;
+
+    box-shadow:
+
+        0 0 15px #fb7185,
+
+        0 0 35px #f43f5e,
+
+        inset 0 0 20px
+        rgba(251,113,133,0.3);
+}
+
+
+/* =========================
+   WINNING LINE
+========================= */
+
+#winning-line {
+
+    position: absolute;
+
+    height: 7px;
+
+    border-radius: 10px;
+
+    left: 0;
+
+    top: 0;
+
+    width: 0;
+
+    transform-origin: left center;
+
+    z-index: 10;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* X winning line */
+
+#winning-line.line-x {
+
+    background: #38bdf8;
+
+    box-shadow:
+
+        0 0 8px #38bdf8,
+
+        0 0 20px #38bdf8,
+
+        0 0 40px #0284c7;
+
+    opacity: 1;
+
+    animation: drawLine 0.6s ease-out forwards;
+}
+
+
+/* O winning line */
+
+#winning-line.line-o {
+
+    background: #fb7185;
+
+    box-shadow:
+
+        0 0 8px #fb7185,
+
+        0 0 20px #fb7185,
+
+        0 0 40px #e11d48;
+
+    opacity: 1;
+
+    animation: drawLine 0.6s ease-out forwards;
+}
+
+
+@keyframes drawLine {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 300px;
+    }
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+#restart {
+
+    margin-top: 28px;
+
+    padding: 13px 30px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #06b6d4
+        );
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 5px 20px
+        rgba(0,0,0,0.3),
+
+        0 0 20px
+        rgba(139,92,246,0.5);
+
+    transition: 0.3s;
+}
+
+#restart:hover {
+
+    transform: scale(1.06);
+
+    box-shadow:
+
+        0 0 30px #06b6d4;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:450px) {
+
+    .game-container {
+
+        width: 95%;
+
+        padding: 25px;
+    }
+
+    h1 {
+
+        font-size: 34px;
+    }
+
+    .board-container,
+    .board {
+
+        width: 270px;
+        height: 270px;
+    }
+
+    .cell {
+
+        width: 83px;
+        height: 83px;
+
+        font-size: 40px;
+    }
+}
